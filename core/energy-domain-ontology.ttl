@@ -931,7 +931,7 @@ edo:AllowableH2sContent rdf:type owl:Class ;
 
 ###  https://w3id.org/energy-domain/edo#Altitude
 edo:Altitude rdf:type owl:Class ;
-             rdfs:subClassOf edo:PositionAttribute ,
+             rdfs:subClassOf edo:GeographicalPositionAttribute ,
                              edo:_CAT-Location ;
              dcterms:accessRights "PUBLIC" ;
              dcterms:identifier "Altitude" ;
@@ -8511,7 +8511,7 @@ edo:Gender rdf:type owl:Class ;
 
 ###  https://w3id.org/energy-domain/edo#GeodeticDatum
 edo:GeodeticDatum rdf:type owl:Class ;
-                  rdfs:subClassOf edo:PositionAttribute ,
+                  rdfs:subClassOf edo:GeographicalPositionAttribute ,
                                   edo:_CAT-Location ;
                   dcterms:accessRights "PUBLIC" ;
                   dcterms:identifier "GeodeticDatum" ;
@@ -11102,7 +11102,7 @@ edo:LargeHydropower rdf:type owl:Class ;
 
 ###  https://w3id.org/energy-domain/edo#Latitude
 edo:Latitude rdf:type owl:Class ;
-             rdfs:subClassOf edo:PositionAttribute ,
+             rdfs:subClassOf edo:GeographicalPositionAttribute ,
                              edo:_CAT-Location ;
              dcterms:accessRights "PUBLIC" ;
              dcterms:identifier "Latitude" ;
@@ -12198,7 +12198,7 @@ edo:LongValue rdf:type owl:Class ;
 
 ###  https://w3id.org/energy-domain/edo#Longitude
 edo:Longitude rdf:type owl:Class ;
-              rdfs:subClassOf edo:PositionAttribute ,
+              rdfs:subClassOf edo:GeographicalPositionAttribute ,
                               edo:_CAT-Location ;
               dcterms:accessRights "PUBLIC" ;
               dcterms:identifier "Longitude" ;
@@ -12641,7 +12641,6 @@ edo:Material rdf:type owl:Class ;
                              edo:InternalCladdingMaterialAttribute ,
                              edo:InternalMetallicLinerMaterialAttribute ,
                              edo:InternalPolymericLinerMaterialAttribute ,
-                             edo:MaterialAttribute ,
                              edo:_CAT-Specification ;
              dcterms:accessRights "PUBLIC" ;
              dcterms:identifier "Material" ;
@@ -18712,11 +18711,8 @@ edo:PointLocation rdf:type owl:Class ;
                   skos:prefLabel "Local Pontual"@pt-br ,
                                  "Point Location"@en ;
                   edo:entityStatus "NEW" ;
-                  edo:hasAttribute edo:Altitude ,
+                  edo:hasAttribute edo:GeographicalPositionAttribute ,
                                    edo:EnvironmentType ,
-                                   edo:GeodeticDatum ,
-                                   edo:Latitude ,
-                                   edo:Longitude ,
                                    edo:Tag ;
                   edo:hasExternalRef "MDA:PointLocation" .
 
@@ -18815,9 +18811,10 @@ edo:Port rdf:type owl:Class ;
                         "Porta"@pt-br .
 
 
-###  https://w3id.org/energy-domain/edo#PositionAttribute
-edo:PositionAttribute rdf:type owl:Class ;
-                      rdfs:subClassOf edo:_CAT-Location ;
+###  https://w3id.org/energy-domain/edo#GeographicalPositionAttribute
+edo:GeographicalPositionAttribute rdf:type owl:Class ;
+                      rdfs:subClassOf edo:DomainAttribute ;
+                      edo:isAttributeGroup true ;
                       rdfs:label "Geographical position"@en ;
                       edo:hasAttributeScope edo:InstanceLevelAttribute ;
                       edo:hasExternalRef "MDA:position" ;
@@ -20446,25 +20443,7 @@ edo:RigidPipeMaterial rdf:type owl:Class ;
                       skos:prefLabel "Material de Dutos Rígidos"@pt-br ,
                                      "Rigid Pipe Material"@en ;
                       edo:entityStatus "NEW" ;
-                      edo:hasAttribute edo:MaterialElongationAtYield ,
-                                       edo:MaterialGrade ,
-                                       edo:MaterialHardnessScale ,
-                                       edo:MaterialHardnessValue ,
-                                       edo:MaterialMaxTensileStrength ,
-                                       edo:MaterialMaxYieldStrength ,
-                                       edo:MaterialMinTensileStrength ,
-                                       edo:MaterialMinYieldStrength ,
-                                       edo:MaterialPoissonRatio ,
-                                       edo:MaterialSpecificHeatCapacity ,
-                                       edo:MaterialSpecificMass ,
-                                       edo:MaterialThermalConductivity ,
-                                       edo:MaterialThermalExpansionCoefficient ,
-                                       edo:MaterialUniformElongation ,
-                                       edo:MaterialYoungModulus ,
-                                       edo:MaxDesignTemperature ,
-                                       edo:MaxPcm ,
-                                       edo:MinTensileStrengthAtDesignTemperature ,
-                                       edo:MinYieldStrengthAtDesignTemperature ;
+                      edo:hasAttribute edo:RigidPipeMaterialAttribute ;
                       edo:hasAttributeScope edo:TypeLevelAttribute ;
                       edo:hasDiscipline edo:SubseaRigidPipesEngineering ;
                       edo:hasExternalRef "MDA:spec.material_spec" ;
@@ -20477,6 +20456,7 @@ edo:RigidPipeMaterial rdf:type owl:Class ;
 ###  https://w3id.org/energy-domain/edo#RigidPipeMaterialAttribute
 edo:RigidPipeMaterialAttribute rdf:type owl:Class ;
                                rdfs:subClassOf edo:DomainAttribute ;
+                               edo:isAttributeGroup true ;
                                dcterms:accessRights "PUBLIC" ;
                                dcterms:identifier "RigidPipeMaterialAttribute" ;
                                skos:prefLabel "Especificação do Tubo Rígido"@pt-br ,
@@ -20706,8 +20686,7 @@ edo:RingGasketInnerDiameter rdf:type owl:Class ;
 
 ###  https://w3id.org/energy-domain/edo#RingGasketMaterial
 edo:RingGasketMaterial rdf:type owl:Class ;
-                       rdfs:subClassOf edo:RingGasketAttribute ,
-                                       edo:_CAT-PhysicalCharacteristic ;
+                       rdfs:subClassOf edo:RingGasketAttribute ;
                        dcterms:accessRights "PUBLIC" ;
                        dcterms:identifier "RingGasketMaterial" ;
                        skos:definition "Type of material from which an object is made, allowing for precise documentation and categorisation."@en ;
@@ -20918,9 +20897,7 @@ edo:RiserSupport rdf:type owl:Class ;
                  skos:prefLabel "Riser Support"@en ,
                                 "Suporte de Riser"@pt-br ;
                  edo:hasAttribute edo:FpuSlot ,
-                                  edo:PositionX ,
-                                  edo:PositionY ,
-                                  edo:PositionZ ,
+                                  edo:PositionAttribute ,
                                   edo:RiserFunction ,
                                   edo:RiserSupportAzimuth ,
                                   edo:TopAngle .
@@ -28007,6 +27984,109 @@ edo:Weight edo:hasUnit unit:KiloGM .
 
 
 edo:WeightWithoutEndTerminationIn_Air edo:hasUnit unit:KiloGM .
+
+
+###  https://w3id.org/energy-domain/edo#isAttributeGroup
+edo:isAttributeGroup rdf:type owl:AnnotationProperty .
+
+
+edo:Abnormal1LoadCaseAttribute edo:isAttributeGroup true .
+edo:Abnormal2LoadCaseAttribute edo:isAttributeGroup true .
+edo:AcSupplyAttribute edo:isAttributeGroup true .
+edo:AnnulusCircuitParams edo:isAttributeGroup true .
+edo:BendMomentVsShearForceTableColumn edo:isAttributeGroup true .
+edo:BendingStiffnessTableAttribute edo:isAttributeGroup true .
+edo:BevelAttribute edo:isAttributeGroup true .
+edo:BreakOutPressureAttribute edo:isAttributeGroup true .
+edo:CapFlJCurveParamsAttribute edo:isAttributeGroup true .
+edo:CapPassAttribute edo:isAttributeGroup true .
+edo:CapWclJCurveParamsAttribute edo:isAttributeGroup true .
+edo:ClampInnerDiameterAttribute edo:isAttributeGroup true .
+edo:CollarSupportAttribute edo:isAttributeGroup true .
+edo:CrushingFrictionCoefficientTighteningAttribute edo:isAttributeGroup true .
+edo:CrushingMaxAllowableTensionAttribute edo:isAttributeGroup true .
+edo:CrushingMaxAllowableTighteningAttribute edo:isAttributeGroup true .
+edo:DcSupplyAttribute edo:isAttributeGroup true .
+edo:DesignLoadsAttribute edo:isAttributeGroup true .
+edo:DesignPressureStiffnessCurveAttribute edo:isAttributeGroup true .
+edo:DiffusionTableAttribute edo:isAttributeGroup true .
+edo:DownstreamSealingParamsAttribute edo:isAttributeGroup true .
+edo:EModVsTempTableAttribute edo:isAttributeGroup true .
+edo:EarlyLeakMaxPressTableAttribute edo:isAttributeGroup true .
+edo:EarlyLeakNomPressTableAttribute edo:isAttributeGroup true .
+edo:ExternalConcreteCoatingMaterialAttribute edo:isAttributeGroup true .
+edo:ExternalPolymericCoatingMaterialAttribute edo:isAttributeGroup true .
+edo:Extreme1LoadCaseAttribute edo:isAttributeGroup true .
+edo:Extreme2LoadCaseAttribute edo:isAttributeGroup true .
+edo:Extreme3LoadCaseAttribute edo:isAttributeGroup true .
+edo:ExtremeDesignLoadsAttribute edo:isAttributeGroup true .
+edo:ExtremeLoadAttribute edo:isAttributeGroup true .
+edo:FactoryAcceptanceHydrostaticTestAttribute edo:isAttributeGroup true .
+edo:FieldJointPolymericCoatingMaterialAttribute edo:isAttributeGroup true .
+edo:FillPassAttribute edo:isAttributeGroup true .
+edo:FlowCoatingMaterialAttribute edo:isAttributeGroup true .
+edo:GrooveSupportAttribute edo:isAttributeGroup true .
+edo:HibernationStiffnessCurveAttribute edo:isAttributeGroup true .
+edo:HotPassAttribute edo:isAttributeGroup true .
+edo:HydrotestLoadCaseAttribute edo:isAttributeGroup true .
+edo:HydrotestStiffnessCurveAttribute edo:isAttributeGroup true .
+edo:IncidentalPressureStiffnessCurveAttribute edo:isAttributeGroup true .
+edo:InstallationPressureAttribute edo:isAttributeGroup true .
+edo:InstallationStiffnessCurveAttribute edo:isAttributeGroup true .
+edo:InterfaceStandardAttribute edo:isAttributeGroup true .
+edo:InternalCladdingMaterialAttribute edo:isAttributeGroup true .
+edo:InternalMetallicLinerMaterialAttribute edo:isAttributeGroup true .
+edo:InternalPolymericLinerMaterialAttribute edo:isAttributeGroup true .
+edo:LayerGeometryAttribute edo:isAttributeGroup true .
+edo:LockingInterfaceParamsAttribute edo:isAttributeGroup true .
+edo:ManufacturerHydrostaticTestLimitsAttribute edo:isAttributeGroup true .
+edo:MaxDensityGeometryAttribute edo:isAttributeGroup true .
+edo:MaxLoadAttribute edo:isAttributeGroup true .
+edo:MaxLoadXYZAttribute edo:isAttributeGroup true .
+edo:MaxOperatingLoadCaseAttribute edo:isAttributeGroup true .
+edo:MaxOperatingPressureStiffnessCurveAttribute edo:isAttributeGroup true .
+edo:MaxOperatingTemperatureStiffnessCurveAttribute edo:isAttributeGroup true .
+edo:MinDensityGeometryAttribute edo:isAttributeGroup true .
+edo:MinRadiusTableAttribute edo:isAttributeGroup true .
+edo:NominalGeometryAttribute edo:isAttributeGroup true .
+edo:NormalDesignLoadsAttribute edo:isAttributeGroup true .
+edo:NormalLoadAttribute edo:isAttributeGroup true .
+edo:OverallDimensionsAttribute edo:isAttributeGroup true .
+edo:PadeyeParamsAttribute edo:isAttributeGroup true .
+edo:PermeabilityTableAttribute edo:isAttributeGroup true .
+edo:ProductionCircuitParams edo:isAttributeGroup true .
+edo:RambergOsgoodCurveAttribute edo:isAttributeGroup true .
+edo:RearSupportAttribute edo:isAttributeGroup true .
+edo:RetrievalPressureAttribute edo:isAttributeGroup true .
+edo:RootFlJCurveParamsAttribute edo:isAttributeGroup true .
+edo:RootPassAttribute edo:isAttributeGroup true .
+edo:RootWclJCurveParamsAttribute edo:isAttributeGroup true .
+edo:SectionGeometriesAttribute edo:isAttributeGroup true .
+edo:SelfPenetrationDepthAttribute edo:isAttributeGroup true .
+edo:ShapeAttribute edo:isAttributeGroup true .
+edo:SolubilityTableAttribute edo:isAttributeGroup true .
+edo:SpringParamsAttribute edo:isAttributeGroup true .
+edo:StrandsTableAttribute edo:isAttributeGroup true .
+edo:Survival1LoadCaseAttribute edo:isAttributeGroup true .
+edo:Survival2LoadCaseAttribute edo:isAttributeGroup true .
+edo:SurvivalDesignLoadsAttribute edo:isAttributeGroup true .
+edo:TemperatureRangeAttribute edo:isAttributeGroup true .
+edo:ThicknessAttribute edo:isAttributeGroup true .
+edo:UpstreamSealingParamsAttribute edo:isAttributeGroup true .
+edo:VoltageRatingAttribute edo:isAttributeGroup true .
+edo:WeldMetalTensileStrengthAttribute edo:isAttributeGroup true .
+edo:WeldMetalYieldStrengthAttribute edo:isAttributeGroup true .
+edo:WetStorageStiffnessCurveAttribute edo:isAttributeGroup true .
+
+
+###  https://w3id.org/energy-domain/edo#PositionAttribute
+edo:PositionAttribute rdf:type owl:Class ;
+                      rdfs:subClassOf edo:DomainAttribute ;
+                      edo:isAttributeGroup true ;
+                      rdfs:label "Position"@en ;
+                      edo:hasAttributeScope edo:InstanceLevelAttribute ;
+                      edo:hasExternalRef "MDA:position" ;
+                      edo:hasLifecycleCreationPhase edo:DetailedDesign .
 
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
