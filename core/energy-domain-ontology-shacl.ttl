@@ -327,20 +327,6 @@ ex:Rule_ElectricalCable_3 a sh:NodeShape ;
         sh:in ( "Integer number (≥ 1)" )
     ] .
 
-ex:Rule_ElectricalJumperConnector a sh:NodeShape ;
-    sh:targetClass edo:ElectricalJumperConnector ;
-    sh:property [
-        sh:path edo:MatingEnvironment ;
-        sh:in ( "WET" "DRY" )
-    ] .
-
-ex:Rule_ElectricalJumperConnector_2 a sh:NodeShape ;
-    sh:targetClass edo:ElectricalJumperConnector ;
-    sh:property [
-        sh:path edo:MechanicalGender ;
-        sh:in ( "PLUG" "RECEPTACLE" )
-    ] .
-
 ex:Rule_Equipment a sh:NodeShape ;
     sh:targetClass edo:Equipment ;
     sh:property [
@@ -579,7 +565,7 @@ ex:NumWays a sh:NodeShape ;
     ] .
 
 ex:Rule_IsDummy a sh:NodeShape ;
-    sh:targetClass edo:JumperConnector, edo:HotStab ;
+    sh:targetClass edo:HotStab ;
     sh:property [
         sh:path edo:IsDummy ;
         sh:in ( "TRUE" "FALSE" )
@@ -659,7 +645,7 @@ ex:Rule_OpticalFiberCable a sh:NodeShape ;
     ] .
 
 ex:Rule_IsParkingPlace a sh:NodeShape ;
-    sh:targetClass edo:PanelConnector, edo:HotStabReceptacle, edo:FixedElectricalConnector, edo:FixedElectricalPowerConnector, edo:FixedOpticalConnector ;
+    sh:targetClass edo:HotStabReceptacle, edo:FixedElectricalConnector, edo:FixedElectricalPowerConnector, edo:FixedOpticalConnector ;
     sh:property [
         sh:path edo:IsParkingPlace ;
         sh:in ( "TRUE" "FALSE" )
@@ -1268,24 +1254,24 @@ ex:Rule_WeightInWater a sh:NodeShape ;
         sh:in ( "Fractional number" )
     ] .       
 
-ex:Rule_NegativeTolerance a sh:NodeShape ;
+ex:Rule_ThicknessNegativeTolerance a sh:NodeShape ;
     sh:targetClass edo:RigidPipeCoating;
     sh:property [
-        sh:path edo:NegativeTolerance ;
+        sh:path edo:ThicknessNegativeTolerance ;
         sh:in ( "Fractional number (≤ 0.0)" )
     ] .
 
-ex:Rule_NominalValue a sh:NodeShape ;
+ex:Rule_ThicknessNominalValue a sh:NodeShape ;
     sh:targetClass edo:RigidPipeCoating ;
     sh:property [
-        sh:path edo:NominalValue ;
+        sh:path edo:ThicknessNominalValue ;
         sh:in ( "Fractional number (≥ 0.0)" )
     ] .
 
-ex:Rule_PositiveTolerance a sh:NodeShape ;
+ex:Rule_ThicknessPositiveTolerance a sh:NodeShape ;
     sh:targetClass edo:RigidPipeCoating ;
     sh:property [
-        sh:path edo:PositiveTolerance ;
+        sh:path edo:ThicknessPositiveTolerance ;
         sh:in ( "Fractional number (≥ 0.0)" )
     ] .
 
@@ -1644,7 +1630,7 @@ ex:Rule_TorpedoPile a sh:NodeShape ;
 ex:Rule_SuctionPile a sh:NodeShape ;
     sh:targetClass edo:SuctionPile ;
     sh:property [
-        sh:path edo:MinSelfPenetrationDepth, edo:MaxSelfPenetrationDepth, edo:MaxLandingSpeed, edo:MinInstallationPressure, edo:MaxInstallationPressure, edo:MinRetrievalPressure, edo:MaxRetrievalPressure, edo:MinBreakOutPressure, edo:MaxBreakOutPressure, edo:BodyWallThickness, edo:BodyLength, edo:StickUp, edo:MaxLoadFx, edo:MaxLoadFy, edo:MaxLoadFz ;
+        sh:path edo:MinSelfPenetrationDepth, edo:MaxSelfPenetrationDepth, edo:MaxLandingSpeed, edo:MinInstallationPressure, edo:MaxInstallationPressure, edo:MinRetrievalPressure, edo:MaxRetrievalPressure, edo:MinBreakOutPressure, edo:MaxBreakOutPressure, edo:BodyWallThickness, edo:BodyLength, edo:StickUp ;
         sh:in ( "Fractional number (≥ 0.0)" )
     ] . 
 
@@ -1668,6 +1654,7 @@ ex:Rule_MinBreakingLoad a sh:NodeShape ;
     ] .
 
 ex:Rule_BraceletAnode a sh:NodeShape ;
+    sh:targetClass edo:BraceletAnode ;
     sh:property [
         sh:path edo:InnerDiameter ;
         sh:in ( "Fractional number (≥ 0.0)" ) ;
@@ -2257,7 +2244,7 @@ ex:Rule_LinearWeightInWater a sh:NodeShape ;
     sh:targetClass edo:MooringLineSegment ;
     sh:property [
         sh:path edo:LinearWeightInWater ;
-        sh:in ( "Fractional number (≥ 0.0)" ) ;
+        sh:in ( "Fractional number" ) ;
     ] .
 
 ex:Rule_fiber_rope_material a sh:NodeShape ;
@@ -2796,7 +2783,7 @@ ex:Rule_geodetic_crs a sh:NodeShape ;
     ] .  
 
 ex:Rule_riser_configuration a sh:NodeShape ;
-    sh:targetClass edo:RiserSection , edo:SubseaPipeline, edo:DynamicUmbilicalSection ;
+    sh:targetClass edo:RiserSection, edo:DynamicUmbilicalSection ;
 	sh:property [
         sh:path edo:RiserConfiguration ;
         sh:in ( "SINGLE_CATENARY" "LAZY_WAVE" "STEEP_WAVE" "PLIANT_WAVE" "LAZY_S" "STEEP_S" "DUAL_CATENARY" "OTHER" ) ;
@@ -3871,9 +3858,7 @@ ex:Rule_MaxDesignPressure_MPa a sh:NodeShape ;
     ] .
 	
 ex:Rule_MaxDesignPressure a sh:NodeShape ;
-    sh:targetClass edo:HydraulicJumperConnector,    
-				edo:PanelHydraulicConnector ,
-				edo:Wellhead , 
+    sh:targetClass edo:Wellhead ,
 				edo:HydraulicActuator ,
                 edo:HydraulicConnector , 
 				edo:TubingCoupling , 
@@ -4196,7 +4181,7 @@ ex:Rule_connector_mating_mode a sh:NodeShape ;
     ] .    
 
 ex:Rule_NumMatingCycles a sh:NodeShape ;
-    sh:targetClass edo:ElectricalJumperConnector, edo:ElectricalConnector, edo:OpticalConnector, edo:ElectricalPowerConnector ;
+    sh:targetClass edo:ElectricalConnector, edo:OpticalConnector, edo:ElectricalPowerConnector ;
     sh:property [
         sh:path edo:NumMatingCycles ;
         sh:in ( "Integer number (≥ 1)" )
@@ -4279,11 +4264,11 @@ ex:Rule_flexible_pipe_bore_type a sh:NodeShape ;
     ] .
 
 ex:Rule_FlangeFaceType a sh:NodeShape ;
-    sh:targetClass edo:EndFitting, edo:PipePullingHead, edo:FlangeAdapter ;
+    sh:targetClass edo:Flange, edo:FlowConnector, edo:HangOffAdaptor, edo:ProcessValve, edo:PullInTube, edo:RigidRiserTopConnector, edo:StressJoint, edo:EndFitting, edo:PipePullingHead, edo:FlangeAdapter ;
     sh:property [
         sh:path edo:FlangeFaceType ;
         sh:in ( "RAISED_FACE" "RECESSED_FACE" "FLAT_FACE" "RING_TYPE_JOINT" )
-    ] .    
+    ] .  
 
 ex:Rule_InnerDiameter a sh:NodeShape ;
     sh:targetClass edo:AntiCollapseSheath, edo:AntiWearSheath, edo:FabricTape, edo:HighStrengthTape,
@@ -4334,7 +4319,7 @@ ex:Rule_EndFitting_HasFaceORing a sh:NodeShape ;
     ] .
 
 ex:Rule_riser_function a sh:NodeShape ;
-    sh:targetClass edo:RiserSupport ;
+    sh:targetClass edo:RiserSlot ;
     sh:property [
         sh:path edo:RiserFunction ;
         sh:in ("OIL_PRODUCTION" "GAS_PRODUCTION" "WATER_INJECTION" "GAS_INJECTION" "CHEMICAL_INJECTION" 
@@ -5215,3 +5200,122 @@ ex:Rule_anode_material a sh:NodeShape ;
         sh:path edo:AnodeMaterial, edo:GalvanicMaterial ;
         sh:in ( "ALUMINUM" "ZINC" "MAGNESIUM" "OTHER" )
     ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_Creep a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:Creep ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_MaxTensileStrength a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:MaxTensileStrength ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_MaxYieldStrength a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:MaxYieldStrength ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_MinTensileStrength a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:MinTensileStrength ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_MinYieldStrength a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:MinYieldStrength ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_PoissonRatio a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:PoissonRatio ;
+        sh:in ( "Fractional number" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_PullOffStrength a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:PullOffStrength ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_SpecificHeatCapacity a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:SpecificHeatCapacity ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_SpecificMass a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:SpecificMass ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_ThermalConductivity a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:ThermalConductivity ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_ThermalExpansionCoeff a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:ThermalExpansionCoeff ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_WaterAbsorption a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:WaterAbsorption ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_FieldJointPolymericCoatingMaterial_YoungModulus a sh:NodeShape ;
+    sh:targetClass edo:FieldJointPolymericCoatingMaterial ;
+    sh:property [
+        sh:path edo:YoungModulus ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_PistonHydraulicActuator_MaxDesignPressure a sh:NodeShape ;
+    sh:targetClass edo:PistonHydraulicActuator ;
+    sh:property [
+        sh:path edo:MaxDesignPressure ;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .
+
+ex:Rule_riser_balcony_position a sh:NodeShape ;
+    sh:targetClass edo:RiserBalcony;
+    sh:property [
+        sh:path edo:PlacementPosition ;
+        sh:in ( "PORT_OUTBOARD" "STARBOARD_OUTBOARD" "BOW_OUTBOARD" "STERN_OUTBOARD" "PORT_INBOARD" "STARBOARD_INBOARD" "BOW_INBOARD" "STERN_INBOARD" "TURRET" )
+    ] .
+
+ex:Rule_riser_balcony_level a sh:NodeShape ;
+    sh:targetClass edo:RiserBalcony;
+    sh:property [
+        sh:path edo:PlacementLevel ;
+        sh:in ( "UPPER" "LOWER" )
+    ] .
+
+ex:Rule_max_load_SuctionPile a sh:NodeShape ;
+    sh:targetClass edo:SuctionPile ;
+    sh:property [
+        sh:path edo:MaxLoadFx, edo:MaxLoadFy, edo:MaxLoadFz ;
+        sh:in ( "Fractional number" )
+    ] .     
