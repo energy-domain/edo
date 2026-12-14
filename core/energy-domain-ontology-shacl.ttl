@@ -1798,12 +1798,15 @@ ex:Regra_Valve a sh:NodeShape ;
         sh:in ( "NONE" "AA" "BB" "CC" "DD" "EE" "FF" "HH" ) 
     ] .
 
-ex:Regra_ProcessValve a sh:NodeShape ;
-    sh:targetClass edo:ProcessValve, edo:LinePipe, edo:RigidPipeSegment ;
+ex:Regra_CorrosionAllowance a sh:NodeShape ;
+    sh:targetClass edo:ProcessValve, edo:LinePipe, edo:RigidPipeSegment, edo:RigidPipeTransition ;
     sh:property [
         sh:path edo:CorrosionAllowance ;
         sh:in ( "Fractional number (≥ 0.0)" ) ;
-    ] ;
+    ] .
+
+ex:Regra_ProcessValve a sh:NodeShape ;
+    sh:targetClass edo:ProcessValve, edo:LinePipe, edo:RigidPipeSegment ;
     sh:property [
         sh:path edo:ErosionAllowance ;
         sh:in ( "Fractional number (≥ 0.0)" ) ;
@@ -2406,9 +2409,9 @@ ex:Rule_MaxStraightnessDeviationEnd a sh:NodeShape ;
     ] .    
 
 ex:Rule_line_pipe_oor_norm a sh:NodeShape ;
-    sh:targetClass edo:LinePipe, edo:RigidPipeSegment ;
+    sh:targetClass edo:LinePipe, edo:RigidPipeSegment, edo:RigidPipeTransition ;
     sh:property [ 
-        sh:path edo:OvalityBodyStandard, edo:OvalityEndStandard ;
+        sh:path edo:OvalityBodyStandard, edo:OvalityEndStandard, edo:OvalityStandard ;
         sh:in ( "DNV_ST_F101" "API_5L" ) ;
     ] .
 
@@ -5340,10 +5343,16 @@ ex:Rule_NeckWallThickness a sh:NodeShape ;
         sh:in ( "Fractional number (≥ 0.0)" ) ;
     ] .
 
-
 ex:Rule_InnerDiameter a sh:NodeShape ;
     sh:targetClass edo:RigidPipeTransition ;
     sh:property [
         sh:path edo:InnerDiameterNegativeTolerance, edo:InnerDiameterPositiveTolerance, edo:OuterDiameterNegativeTolerance, edo:OuterDiameterPositiveTolerance ;
         sh:in ( "Fractional number (≥ 0.0)" ) ;
     ] .
+
+ex:Rule_OvalityValue a sh:NodeShape ;
+    sh:targetClass edo:RigidPipeTransition ;
+    sh:property [
+        sh:path edo:OvalityValue;
+        sh:in ( "Fractional number (≥ 0.0)" ) ;
+    ] .    
